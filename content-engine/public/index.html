@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Estudio de Contenido</title>
+    <link rel="stylesheet" href="styles.css" />
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🎬</text></svg>" />
+  </head>
+  <body>
+    <div class="app">
+      <aside class="sidebar">
+        <div class="brand">🎬 <span>Estudio<br />de Contenido</span></div>
+        <nav>
+          <button class="nav active" data-view="briefing">🗞️ Briefing de hoy</button>
+          <button class="nav" data-view="scripts">✍️ Guiones</button>
+          <button class="nav" data-view="trends">🔥 Tendencias</button>
+          <button class="nav" data-view="metrics">📈 Mis métricas</button>
+          <button class="nav" data-view="calendar">🗓️ Calendario</button>
+          <button class="nav" data-view="settings">⚙️ Ajustes</button>
+        </nav>
+        <div class="status" id="status"></div>
+      </aside>
+
+      <main class="content">
+        <!-- BRIEFING -->
+        <section class="view active" id="view-briefing">
+          <header class="view-head">
+            <div>
+              <h1>🗞️ Briefing de hoy</h1>
+              <p class="muted" id="briefing-date"></p>
+            </div>
+            <button class="btn primary" id="btn-generate-briefing">Generar briefing de hoy</button>
+          </header>
+          <div id="briefing-summary" class="summary-box hidden"></div>
+          <div id="topics" class="cards"></div>
+          <div id="briefing-empty" class="empty">
+            Aún no hay briefing para hoy. Pulsa <b>"Generar briefing de hoy"</b> y la IA te
+            propondrá los temas a grabar según tendencias y lo que mejor te funciona.
+          </div>
+        </section>
+
+        <!-- SCRIPTS -->
+        <section class="view" id="view-scripts">
+          <header class="view-head"><h1>✍️ Guiones</h1></header>
+          <div id="scripts-list" class="cards"></div>
+          <div id="scripts-empty" class="empty">
+            Todavía no has generado guiones. Ve al <b>Briefing</b>, elige un tema y pulsa
+            "Generar guion".
+          </div>
+        </section>
+
+        <!-- TRENDS -->
+        <section class="view" id="view-trends">
+          <header class="view-head">
+            <h1>🔥 Tendencias del nicho</h1>
+            <button class="btn" id="btn-refresh-trends">Actualizar</button>
+          </header>
+          <div id="trends-list" class="cards"></div>
+        </section>
+
+        <!-- METRICS -->
+        <section class="view" id="view-metrics">
+          <header class="view-head">
+            <h1>📈 Mis métricas</h1>
+            <button class="btn" id="btn-refresh-metrics">Actualizar</button>
+          </header>
+          <div id="top-posts" class="cards"></div>
+
+          <div class="panel">
+            <h2>🎯 Análisis de retención</h2>
+            <p class="muted">
+              Sube la captura del gráfico de retención de tu Reel/TikTok y la IA te dirá dónde
+              retienes, dónde caes y qué grabar después.
+            </p>
+            <div class="retention-form">
+              <input type="file" id="retention-file" accept="image/*" />
+              <input type="text" id="retention-note" placeholder="¿De qué iba el vídeo? (opcional)" />
+              <button class="btn primary" id="btn-analyze-retention">Analizar</button>
+            </div>
+            <div id="retention-result"></div>
+          </div>
+        </section>
+
+        <!-- CALENDAR -->
+        <section class="view" id="view-calendar">
+          <header class="view-head"><h1>🗓️ Calendario de contenido</h1></header>
+          <div class="cal-add">
+            <input type="text" id="cal-title" placeholder="Idea / título" />
+            <select id="cal-platform">
+              <option value="instagram">Instagram</option>
+              <option value="tiktok">TikTok</option>
+              <option value="linkedin">LinkedIn</option>
+            </select>
+            <input type="date" id="cal-date" />
+            <button class="btn primary" id="btn-add-cal">Añadir</button>
+          </div>
+          <div id="calendar-list" class="cal-list"></div>
+        </section>
+
+        <!-- SETTINGS -->
+        <section class="view" id="view-settings">
+          <header class="view-head"><h1>⚙️ Ajustes de tu marca</h1></header>
+          <p class="muted">
+            Cuanto mejor describas tu marca, mejores serán los temas y guiones. Esto se usa en
+            cada generación de IA.
+          </p>
+          <form id="settings-form" class="settings-form">
+            <label>Nombre de la marca<input name="brandName" /></label>
+            <label>Nicho / temática<input name="niche" /></label>
+            <label>Audiencia<input name="audience" /></label>
+            <label>Tono de voz<input name="tone" /></label>
+            <label>Objetivo principal<input name="goals" /></label>
+            <button class="btn primary" type="submit">Guardar</button>
+            <span id="settings-saved" class="saved hidden">Guardado ✓</span>
+          </form>
+          <div class="panel">
+            <h2>🔌 Conexiones</h2>
+            <p class="muted">
+              Estado de tus integraciones. Para activarlas, rellena el archivo
+              <code>.env</code> con las claves de cada servicio (mira el README).
+            </p>
+            <div id="connectors-status"></div>
+          </div>
+        </section>
+      </main>
+    </div>
+
+    <div id="modal" class="modal hidden">
+      <div class="modal-card">
+        <button class="modal-close" id="modal-close">✕</button>
+        <div id="modal-body"></div>
+      </div>
+    </div>
+
+    <div id="toast" class="toast hidden"></div>
+    <script src="app.js"></script>
+  </body>
+</html>
